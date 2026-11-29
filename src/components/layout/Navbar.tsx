@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Phone, Menu, X, ChevronDown, ArrowRight } from 'lucide-react'
+import { Phone, Menu, X, ChevronDown } from 'lucide-react'
 import { practice } from '../../data/practice'
 
 const NAV = [
@@ -9,15 +9,15 @@ const NAV = [
   {
     label: 'Services', to: '/services',
     children: [
-      { label: 'All Services',         to: '/services'                       },
-      { label: 'Dental Cleaning',      to: '/services/dental-cleaning'       },
-      { label: 'Dental Implants',      to: '/services/dental-implants'       },
-      { label: 'Teeth Whitening',      to: '/services/teeth-whitening'       },
-      { label: 'Crowns & Bridges',     to: '/services/crowns-bridges'        },
-      { label: 'Orthodontics',         to: '/services/orthodontics'          },
-      { label: 'Root Canal',           to: '/services/root-canal'            },
-      { label: 'Periodontal Therapy',  to: '/services/periodontal-therapy'   },
-      { label: 'Veneers',              to: '/services/veneers'               },
+      { label: 'All Services',         to: '/services'                      },
+      { label: 'Dental Cleaning',      to: '/services/dental-cleaning'      },
+      { label: 'Dental Implants',      to: '/services/dental-implants'      },
+      { label: 'Teeth Whitening',      to: '/services/teeth-whitening'      },
+      { label: 'Crowns & Bridges',     to: '/services/crowns-bridges'       },
+      { label: 'Orthodontics',         to: '/services/orthodontics'         },
+      { label: 'Root Canal',           to: '/services/root-canal'           },
+      { label: 'Periodontal Therapy',  to: '/services/periodontal-therapy'  },
+      { label: 'Veneers',              to: '/services/veneers'              },
     ],
   },
   { label: 'Our Team',     to: '/team'         },
@@ -28,331 +28,398 @@ const NAV = [
 ]
 
 export default function Navbar() {
-  const [scrolled,    setScrolled]    = useState(false)
-  const [mobileOpen,  setMobileOpen]  = useState(false)
+  const [scrolled,       setScrolled]       = useState(false)
+  const [mobileOpen,     setMobileOpen]     = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
-  const dropdownTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const dropTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const location = useLocation()
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 40)
+    const fn = () => setScrolled(window.scrollY > 60)
     window.addEventListener('scroll', fn, { passive: true })
     return () => window.removeEventListener('scroll', fn)
   }, [])
 
-  useEffect(() => {
-    setMobileOpen(false)
-    setActiveDropdown(null)
-  }, [location])
+  useEffect(() => { setMobileOpen(false); setActiveDropdown(null) }, [location])
 
-  const openDropdown  = (label: string) => {
-    if (dropdownTimer.current) clearTimeout(dropdownTimer.current)
-    setActiveDropdown(label)
-  }
-  const closeDropdown = () => {
-    dropdownTimer.current = setTimeout(() => setActiveDropdown(null), 120)
-  }
+  const openDD  = (l: string) => { if (dropTimer.current) clearTimeout(dropTimer.current); setActiveDropdown(l) }
+  const closeDD = ()           => { dropTimer.current = setTimeout(() => setActiveDropdown(null), 150) }
 
   return (
     <>
-      {/* ════════════════════════════════════════════════════════
-          FLOATING NAVBAR
-          Position: fixed, sits ABOVE the page content.
-          The hero behind it is fully visible — the nav floats
-          over it like a card hovering in mid-air.
-         ════════════════════════════════════════════════════════ */}
+      {/* ══════════════════════════════════════════════
+          FLOATING NAV — fixed, mid-air above hero
+         ══════════════════════════════════════════════ */}
       <header
-        className="fixed left-0 right-0 z-50"
-        style={{ top: scrolled ? '10px' : '14px', transition: 'top 0.4s ease' }}
+        style={{
+          position:   'fixed',
+          top:        scrolled ? '8px' : '16px',
+          left:       0,
+          right:      0,
+          zIndex:     9999,
+          transition: 'top 0.4s cubic-bezier(0.4,0,0.2,1)',
+          pointerEvents: 'none',         /* let clicks pass through the gap */
+        }}
       >
-        {/* ── The floating pill ── */}
+        {/* Inner wrapper — this IS the floating pill */}
         <div
-          className="mx-auto transition-all duration-500"
           style={{
-            maxWidth:        scrolled ? '1100px' : '1240px',
-            padding:         '0 16px',
+            pointerEvents: 'auto',
+            margin:        '0 auto',
+            maxWidth:      scrolled ? '1080px' : '1200px',
+            padding:       '0 20px',
+            transition:    'max-width 0.5s cubic-bezier(0.4,0,0.2,1)',
           }}
         >
           <nav
-            style={{
-              background:   scrolled
-                ? 'rgba(255,255,255,0.97)'
-                : 'rgba(255,255,255,0.88)',
-              backdropFilter:        'blur(20px)',
-              WebkitBackdropFilter:  'blur(20px)',
-              borderRadius:          scrolled ? '16px' : '20px',
-              border:                '1px solid rgba(255,255,255,0.9)',
-              boxShadow:             scrolled
-                ? '0 8px 40px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.08)'
-                : '0 4px 24px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06)',
-              transition:            'all 0.5s cubic-bezier(0.4,0,0.2,1)',
-              overflow:              'visible',
-            }}
             aria-label="Main navigation"
+            style={{
+              display:               'flex',
+              alignItems:            'center',
+              height:                scrolled ? '60px' : '68px',
+              padding:               '0 24px',
+              background:            scrolled
+                ? 'rgba(255,255,255,0.96)'
+                : 'rgba(255,255,255,0.82)',
+              backdropFilter:        'blur(24px)',
+              WebkitBackdropFilter:  'blur(24px)',
+              borderRadius:          scrolled ? '14px' : '22px',
+              border:                '1.5px solid rgba(255,255,255,0.95)',
+              boxShadow:             scrolled
+                ? '0 12px 48px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.10)'
+                : '0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.07)',
+              transition:            'all 0.5s cubic-bezier(0.4,0,0.2,1)',
+              gap:                   '0',
+            }}
           >
-            <div
-              className="flex items-center"
-              style={{ height: scrolled ? '62px' : '70px', padding: '0 20px', transition: 'height 0.4s ease' }}
+            {/* ── LOGO — left ── */}
+            <Link
+              to="/"
+              aria-label="TD Family Dentistry PLLC"
+              style={{
+                display:    'flex',
+                alignItems: 'center',
+                gap:        '11px',
+                flexShrink: 0,
+                textDecoration: 'none',
+              }}
             >
-
-              {/* ── LOGO — hard left ── */}
-              <Link to="/"
-                className="flex items-center gap-3 flex-shrink-0 group"
-                aria-label="TD Family Dentistry PLLC — Home"
-              >
-                {/* Tooth mark */}
-                <div
-                  className="flex-shrink-0 flex items-center justify-center rounded-xl
-                             group-hover:scale-105 transition-transform duration-300"
-                  style={{
-                    width:      '42px',
-                    height:     '42px',
-                    background: 'linear-gradient(135deg, #2c2c2c 0%, #4a4a4a 100%)',
-                    boxShadow:  '0 2px 10px rgba(0,0,0,0.18)',
-                  }}
-                >
-                  <svg viewBox="0 0 36 42" className="w-6 h-7" aria-hidden="true">
-                    <path
-                      d="M18 3C11.5 3 6 8 6 15.5c0 5 2 9.5 5 12L14 36h2.5l1-6c.9 1.5 2.5 2.5 4.5 2.5s3.6-1 4.5-2.5l1 6H30l3-8.5c3-2.5 5-7 5-12C38 8 24.5 3 18 3z"
-                      fill="white"
-                    />
-                    <circle cx="13.5" cy="17" r="2.2" fill="#c9a84c" />
-                    <circle cx="22.5" cy="17" r="2.2" fill="#c9a84c" />
-                  </svg>
+              <div style={{
+                width:        '40px',
+                height:       '40px',
+                borderRadius: '11px',
+                background:   'linear-gradient(135deg,#1a1a1a 0%,#3a3a3a 100%)',
+                boxShadow:    '0 3px 12px rgba(0,0,0,0.22)',
+                display:      'flex',
+                alignItems:   'center',
+                justifyContent: 'center',
+                flexShrink:   0,
+              }}>
+                <svg viewBox="0 0 36 44" width="22" height="27" aria-hidden="true">
+                  <path d="M18 3C11.5 3 6 8.5 6 16c0 5.5 2.2 10.5 5.5 13L14.5 38h3l1-6.5c.9 1.6 2.6 2.7 4.5 2.7s3.6-1.1 4.5-2.7l1 6.5h3l3-9c3.3-2.5 5.5-7.5 5.5-13C37 8.5 24.5 3 18 3z" fill="white"/>
+                  <circle cx="13.5" cy="17.5" r="2.3" fill="#c9a84c"/>
+                  <circle cx="22.5" cy="17.5" r="2.3" fill="#c9a84c"/>
+                </svg>
+              </div>
+              <div style={{ lineHeight: 1 }}>
+                <div style={{
+                  fontFamily:    'Raleway, sans-serif',
+                  fontWeight:    700,
+                  fontSize:      '14.5px',
+                  color:         '#1a1a1a',
+                  letterSpacing: '-0.3px',
+                  whiteSpace:    'nowrap',
+                }}>
+                  TD Family Dentistry
                 </div>
-
-                {/* Name block */}
-                <div className="leading-none">
-                  <div
-                    className="font-display font-bold text-charcoal leading-tight"
-                    style={{ fontSize: '15px', letterSpacing: '-0.3px' }}
-                  >
-                    TD Family Dentistry
-                  </div>
-                  <div
-                    className="font-semibold tracking-widest uppercase"
-                    style={{ fontSize: '9px', color: '#c9a84c', marginTop: '1px' }}
-                  >
-                    PLLC · Katy, TX
-                  </div>
+                <div style={{
+                  fontFamily:    'Lato, sans-serif',
+                  fontWeight:    700,
+                  fontSize:      '9px',
+                  color:         '#c9a84c',
+                  letterSpacing: '0.2em',
+                  textTransform: 'uppercase',
+                  marginTop:     '2px',
+                }}>
+                  PLLC · Katy, TX
                 </div>
-              </Link>
+              </div>
+            </Link>
 
-              {/* ── THIN DIVIDER ── */}
-              <div
-                className="hidden lg:block flex-shrink-0 self-stretch"
-                style={{
-                  width: '1px', background: 'rgba(0,0,0,0.08)',
-                  margin: '12px 20px',
-                }}
-                aria-hidden="true"
-              />
+            {/* ── SPACER — pushes nav links + buttons to the RIGHT ── */}
+            <div style={{ flex: 1 }} />
 
-              {/* ── NAV LINKS — clustered LEFT, not centered ── */}
-              <div className="hidden lg:flex items-center gap-0.5 mr-auto">
-                {NAV.map(link =>
-                  link.children ? (
-                    <div
-                      key={link.label}
-                      className="relative"
-                      onMouseEnter={() => openDropdown(link.label)}
-                      onMouseLeave={closeDropdown}
-                    >
-                      <NavLink
-                        to={link.to}
-                        className={({ isActive }) =>
-                          `flex items-center gap-1 text-sm font-semibold rounded-xl px-3.5 py-2
-                           transition-all duration-200 ${
-                            isActive
-                              ? 'bg-charcoal/8 text-charcoal'
-                              : 'text-charcoal/70 hover:text-charcoal hover:bg-charcoal/5'
-                          }`
-                        }
-                      >
-                        {link.label}
-                        <ChevronDown
-                          size={13}
-                          className={`transition-transform duration-200 ${
-                            activeDropdown === link.label ? 'rotate-180' : ''
-                          }`}
-                        />
-                      </NavLink>
-
-                      {/* Dropdown */}
-                      {activeDropdown === link.label && (
-                        <div
-                          className="absolute left-0 mt-1 py-2 z-50"
-                          style={{
-                            top:          '100%',
-                            width:        '220px',
-                            background:   'rgba(255,255,255,0.98)',
-                            backdropFilter: 'blur(20px)',
-                            borderRadius: '16px',
-                            border:       '1px solid rgba(0,0,0,0.07)',
-                            boxShadow:    '0 16px 48px rgba(0,0,0,0.14)',
-                          }}
-                          onMouseEnter={() => openDropdown(link.label)}
-                          onMouseLeave={closeDropdown}
-                        >
-                          {link.children.map(child => (
-                            <NavLink
-                              key={child.to}
-                              to={child.to}
-                              className={({ isActive }) =>
-                                `flex items-center justify-between mx-2 px-3 py-2.5 rounded-xl
-                                 text-sm transition-colors duration-150 ${
-                                  isActive
-                                    ? 'bg-gold/10 text-charcoal font-semibold'
-                                    : 'text-charcoal/70 hover:bg-charcoal/5 hover:text-charcoal'
-                                }`
-                              }
-                            >
-                              {child.label}
-                              <ArrowRight size={12} className="opacity-0 group-hover:opacity-100" />
-                            </NavLink>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ) : (
+            {/* ── NAV LINKS — RIGHT SIDE ── */}
+            <div
+              className="hidden lg:flex"
+              style={{ alignItems: 'center', gap: '2px' }}
+            >
+              {NAV.map(link =>
+                link.children ? (
+                  <div
+                    key={link.label}
+                    style={{ position: 'relative' }}
+                    onMouseEnter={() => openDD(link.label)}
+                    onMouseLeave={closeDD}
+                  >
                     <NavLink
-                      key={link.label}
                       to={link.to}
-                      className={({ isActive }) =>
-                        `text-sm font-semibold rounded-xl px-3.5 py-2
-                         transition-all duration-200 ${
-                          link.emergency
-                            ? isActive
-                              ? 'bg-red-600 text-white'
-                              : 'text-red-600 hover:bg-red-50 font-bold'
-                            : isActive
-                              ? 'bg-charcoal/8 text-charcoal'
-                              : 'text-charcoal/70 hover:text-charcoal hover:bg-charcoal/5'
-                        }`
-                      }
+                      style={({ isActive }) => ({
+                        display:       'flex',
+                        alignItems:    'center',
+                        gap:           '4px',
+                        padding:       '7px 12px',
+                        borderRadius:  '10px',
+                        fontSize:      '13px',
+                        fontWeight:    600,
+                        fontFamily:    'Lato, sans-serif',
+                        textDecoration:'none',
+                        color:         isActive ? '#1a1a1a' : 'rgba(30,30,30,0.6)',
+                        background:    isActive ? 'rgba(0,0,0,0.06)' : 'transparent',
+                        transition:    'all 0.15s ease',
+                        whiteSpace:    'nowrap',
+                      })}
                     >
                       {link.label}
+                      <ChevronDown
+                        size={12}
+                        style={{
+                          transition: 'transform 0.2s ease',
+                          transform:  activeDropdown === link.label ? 'rotate(180deg)' : 'rotate(0)',
+                          opacity:    0.6,
+                        }}
+                      />
                     </NavLink>
-                  )
-                )}
-              </div>
 
-              {/* ── RIGHT: Phone + CTA — pushed to far right ── */}
-              <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
-                <a
-                  href={`tel:${practice.contact.phoneRaw}`}
-                  className="flex items-center gap-1.5 text-xs font-bold text-charcoal/60
-                             hover:text-charcoal transition-colors"
-                >
-                  <Phone size={13} aria-hidden="true" />
-                  {practice.contact.phone}
-                </a>
-
-                {/* Book button — gold pill */}
-                <Link
-                  to="/contact#appointment-form"
-                  className="flex items-center gap-2 text-xs font-bold text-white
-                             rounded-xl px-5 py-2.5 transition-all duration-200
-                             hover:scale-105 active:scale-95"
-                  style={{
-                    background:  'linear-gradient(135deg, #c9a84c 0%, #a07830 100%)',
-                    boxShadow:   '0 4px 16px rgba(201,168,76,0.35)',
-                    letterSpacing: '0.02em',
-                  }}
-                  onClick={e => {
-                    if (location.pathname === '/') {
-                      e.preventDefault()
-                      document.getElementById('appointment-form')?.scrollIntoView({ behavior: 'smooth' })
-                    }
-                  }}
-                >
-                  Book Appointment
-                </Link>
-              </div>
-
-              {/* ── MOBILE BURGER ── */}
-              <button
-                className="lg:hidden ml-auto p-2 rounded-xl text-charcoal
-                           hover:bg-charcoal/8 transition-colors"
-                onClick={() => setMobileOpen(o => !o)}
-                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-                aria-expanded={mobileOpen}
-              >
-                {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-              </button>
-            </div>
-          </nav>
-        </div>
-
-        {/* ── MOBILE DRAWER ── drops below the floating pill ── */}
-        {mobileOpen && (
-          <div
-            className="lg:hidden mx-4 mt-2 rounded-2xl overflow-hidden"
-            style={{
-              background:   'rgba(255,255,255,0.97)',
-              backdropFilter: 'blur(20px)',
-              border:       '1px solid rgba(0,0,0,0.07)',
-              boxShadow:    '0 16px 48px rgba(0,0,0,0.14)',
-            }}
-          >
-            <div className="p-4 space-y-1 max-h-[75vh] overflow-y-auto">
-              {NAV.map(link => (
-                <div key={link.label}>
+                    {/* Dropdown */}
+                    {activeDropdown === link.label && (
+                      <div
+                        style={{
+                          position:            'absolute',
+                          top:                 'calc(100% + 6px)',
+                          right:               0,
+                          width:               '210px',
+                          background:          'rgba(255,255,255,0.98)',
+                          backdropFilter:      'blur(24px)',
+                          WebkitBackdropFilter:'blur(24px)',
+                          borderRadius:        '16px',
+                          border:              '1.5px solid rgba(0,0,0,0.07)',
+                          boxShadow:           '0 20px 60px rgba(0,0,0,0.15)',
+                          padding:             '8px',
+                          zIndex:              9999,
+                        }}
+                        onMouseEnter={() => openDD(link.label)}
+                        onMouseLeave={closeDD}
+                      >
+                        {link.children.map(child => (
+                          <NavLink
+                            key={child.to}
+                            to={child.to}
+                            style={({ isActive }) => ({
+                              display:       'block',
+                              padding:       '9px 14px',
+                              borderRadius:  '10px',
+                              fontSize:      '13px',
+                              fontFamily:    'Lato, sans-serif',
+                              fontWeight:    isActive ? 600 : 400,
+                              textDecoration:'none',
+                              color:         isActive ? '#1a1a1a' : 'rgba(30,30,30,0.65)',
+                              background:    isActive ? 'rgba(201,168,76,0.10)' : 'transparent',
+                              transition:    'all 0.12s ease',
+                            })}
+                            onMouseEnter={e => {
+                              const el = e.currentTarget as HTMLElement
+                              el.style.background = 'rgba(0,0,0,0.045)'
+                              el.style.color = '#1a1a1a'
+                            }}
+                            onMouseLeave={e => {
+                              const el = e.currentTarget as HTMLElement
+                              el.style.background = 'transparent'
+                              el.style.color = 'rgba(30,30,30,0.65)'
+                            }}
+                          >
+                            {child.label}
+                          </NavLink>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
                   <NavLink
+                    key={link.label}
                     to={link.to}
-                    className={({ isActive }) =>
-                      `block px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
-                        link.emergency
-                          ? 'text-red-600 hover:bg-red-50'
-                          : isActive
-                            ? 'bg-charcoal text-white'
-                            : 'text-charcoal hover:bg-charcoal/8'
-                      }`
-                    }
+                    style={({ isActive }) => ({
+                      display:       'block',
+                      padding:       '7px 12px',
+                      borderRadius:  '10px',
+                      fontSize:      '13px',
+                      fontWeight:    link.emergency ? 700 : 600,
+                      fontFamily:    'Lato, sans-serif',
+                      textDecoration:'none',
+                      whiteSpace:    'nowrap',
+                      color:  link.emergency
+                        ? (isActive ? '#fff' : '#dc2626')
+                        : (isActive ? '#1a1a1a' : 'rgba(30,30,30,0.6)'),
+                      background: link.emergency
+                        ? (isActive ? '#dc2626' : 'transparent')
+                        : (isActive ? 'rgba(0,0,0,0.06)' : 'transparent'),
+                      transition: 'all 0.15s ease',
+                    })}
                   >
                     {link.label}
                   </NavLink>
-                  {link.children && (
-                    <div className="ml-4 mt-1 space-y-0.5 pl-3 border-l-2 border-gold/30">
-                      {link.children.slice(1).map(child => (
-                        <NavLink
-                          key={child.to}
-                          to={child.to}
-                          className={({ isActive }) =>
-                            `block px-3 py-2 text-xs font-medium rounded-lg transition-colors ${
-                              isActive
-                                ? 'text-charcoal font-bold'
-                                : 'text-charcoal/60 hover:text-charcoal'
-                            }`
-                          }
-                        >
-                          {child.label}
-                        </NavLink>
-                      ))}
-                    </div>
-                  )}
+                )
+              )}
+            </div>
+
+            {/* ── Divider ── */}
+            <div
+              className="hidden lg:block"
+              style={{
+                width:      '1px',
+                height:     '28px',
+                background: 'rgba(0,0,0,0.10)',
+                margin:     '0 16px 0 12px',
+                flexShrink: 0,
+              }}
+              aria-hidden="true"
+            />
+
+            {/* ── Phone + Book ── */}
+            <div className="hidden lg:flex" style={{ alignItems: 'center', gap: '12px', flexShrink: 0 }}>
+              <a
+                href={`tel:${practice.contact.phoneRaw}`}
+                style={{
+                  display:        'flex',
+                  alignItems:     'center',
+                  gap:            '5px',
+                  fontSize:       '12px',
+                  fontWeight:     700,
+                  fontFamily:     'Lato, sans-serif',
+                  color:          'rgba(30,30,30,0.55)',
+                  textDecoration: 'none',
+                  whiteSpace:     'nowrap',
+                  transition:     'color 0.15s ease',
+                }}
+              >
+                <Phone size={13} />
+                {practice.contact.phone}
+              </a>
+
+              <Link
+                to="/contact"
+                onClick={e => {
+                  if (location.pathname === '/') {
+                    e.preventDefault()
+                    document.getElementById('appointment-form')
+                      ?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                }}
+                style={{
+                  display:        'flex',
+                  alignItems:     'center',
+                  gap:            '6px',
+                  padding:        '9px 18px',
+                  borderRadius:   '10px',
+                  fontSize:       '12.5px',
+                  fontWeight:     700,
+                  fontFamily:     'Lato, sans-serif',
+                  textDecoration: 'none',
+                  color:          '#fff',
+                  whiteSpace:     'nowrap',
+                  background:     'linear-gradient(135deg,#c9a84c 0%,#a07830 100%)',
+                  boxShadow:      '0 4px 16px rgba(201,168,76,0.4)',
+                  transition:     'all 0.2s ease',
+                }}
+              >
+                Book Appointment
+              </Link>
+            </div>
+
+            {/* ── Mobile burger ── */}
+            <button
+              className="lg:hidden"
+              style={{
+                marginLeft:  'auto',
+                padding:     '8px',
+                borderRadius:'10px',
+                border:      'none',
+                background:  'transparent',
+                cursor:      'pointer',
+                color:       '#1a1a1a',
+                display:     'flex',
+                alignItems:  'center',
+                justifyContent: 'center',
+              }}
+              onClick={() => setMobileOpen(o => !o)}
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            >
+              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </nav>
+
+          {/* ── Mobile drawer ── */}
+          {mobileOpen && (
+            <div
+              style={{
+                marginTop:           '8px',
+                borderRadius:        '18px',
+                background:          'rgba(255,255,255,0.97)',
+                backdropFilter:      'blur(24px)',
+                WebkitBackdropFilter:'blur(24px)',
+                border:              '1.5px solid rgba(255,255,255,0.95)',
+                boxShadow:           '0 20px 60px rgba(0,0,0,0.15)',
+                overflow:            'hidden',
+              }}
+            >
+              <div style={{ padding: '16px', maxHeight: '75vh', overflowY: 'auto' }}>
+                {NAV.map(link => (
+                  <div key={link.label}>
+                    <NavLink
+                      to={link.to}
+                      style={({ isActive }) => ({
+                        display:       'block',
+                        padding:       '11px 16px',
+                        borderRadius:  '12px',
+                        fontSize:      '14px',
+                        fontWeight:    600,
+                        fontFamily:    'Lato, sans-serif',
+                        textDecoration:'none',
+                        marginBottom:  '2px',
+                        color: link.emergency
+                          ? '#dc2626'
+                          : (isActive ? '#fff' : '#1a1a1a'),
+                        background: link.emergency
+                          ? 'transparent'
+                          : (isActive ? '#1a1a1a' : 'transparent'),
+                      })}
+                    >
+                      {link.label}
+                    </NavLink>
+                    {link.children && (
+                      <div style={{ marginLeft: '16px', paddingLeft: '14px', borderLeft: '2px solid rgba(201,168,76,0.3)', marginBottom: '4px' }}>
+                        {link.children.slice(1).map(c => (
+                          <NavLink key={c.to} to={c.to} style={{ display: 'block', padding: '7px 10px', fontSize: '12px', fontFamily: 'Lato', textDecoration: 'none', color: 'rgba(30,30,30,0.6)', borderRadius: '8px' }}>
+                            {c.label}
+                          </NavLink>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+                <div style={{ borderTop: '1px solid rgba(0,0,0,0.07)', marginTop: '12px', paddingTop: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <Link to="/contact" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', borderRadius: '12px', background: 'linear-gradient(135deg,#c9a84c,#a07830)', color: '#fff', fontFamily: 'Lato', fontWeight: 700, fontSize: '14px', textDecoration: 'none' }}>
+                    Book Appointment
+                  </Link>
+                  <a href={`tel:${practice.contact.phoneRaw}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', borderRadius: '12px', border: '2px solid rgba(0,0,0,0.12)', color: '#1a1a1a', fontFamily: 'Lato', fontWeight: 700, fontSize: '14px', textDecoration: 'none' }}>
+                    <Phone size={16} /> {practice.contact.phone}
+                  </a>
                 </div>
-              ))}
-              <div className="pt-3 space-y-2 border-t border-charcoal/8">
-                <Link to="/contact" className="btn-gold w-full justify-center">
-                  Book Appointment
-                </Link>
-                <a
-                  href={`tel:${practice.contact.phoneRaw}`}
-                  className="btn-outline w-full justify-center"
-                >
-                  <Phone size={15} />
-                  {practice.contact.phone}
-                </a>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </header>
-
-      {/* ── SPACER — pushes hero content down so it starts BELOW the floating nav ── */}
-      {/* Not sticky-top padding — the hero deliberately starts at the very top
-          so the floating nav overlaps it, making the float visually dramatic */}
     </>
   )
 }

@@ -234,28 +234,57 @@ export default function Hero() {
   return (
     <section
       className="relative overflow-hidden"
-      style={{ background: 'linear-gradient(160deg, #ffffff 0%, #fafaf8 50%, #f5f4f0 100%)' }}
+      style={{
+        /* Rich warm textured background — the navbar floats OVER this visibly */
+        background: `
+          linear-gradient(160deg, #f8f4ec 0%, #f2ece0 40%, #ede5d4 100%)
+        `,
+        minHeight: '100vh',
+        paddingTop: '0',          /* starts at absolute top behind floating nav */
+      }}
       aria-label="Welcome to TD Family Dentistry"
       id="main-content"
     >
-      {/* Subtle warm dot pattern */}
+      {/* ── Large tooth watermark — gives the float something visible to hover above ── */}
       <div
-        className="absolute inset-0 opacity-[0.025] pointer-events-none"
         style={{
-          backgroundImage: 'radial-gradient(circle, #2c2c2c 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
+          position: 'absolute',
+          right:    '-60px',
+          top:      '-40px',
+          opacity:  0.055,
+          pointerEvents: 'none',
+          transform: 'rotate(15deg)',
+        }}
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 300 360" width="380" height="455" fill="#2c2c2c">
+          <path d="M150 15C100 15 55 55 55 115c0 35 15 68 38 88L115 320h22l8-48c7 12 20 20 35 20s28-8 35-20l8 48h22l22-117c23-20 38-53 38-88C305 55 200 15 150 15z"/>
+        </svg>
+      </div>
+
+      {/* ── Warm dot texture ── */}
+      <div
+        style={{
+          position: 'absolute', inset: 0,
+          backgroundImage: 'radial-gradient(circle, rgba(44,44,44,0.06) 1px, transparent 1px)',
+          backgroundSize: '28px 28px',
+          pointerEvents: 'none',
         }}
         aria-hidden="true"
       />
 
-      {/* Very light tooth watermark */}
-      <div className="absolute -right-16 -top-16 opacity-[0.03] pointer-events-none" aria-hidden="true">
-        <svg viewBox="0 0 200 240" className="w-72 h-80" fill="#2c2c2c">
-          <path d="M100 10C65 10 30 38 30 80c0 25 10 48 25 60L68 200h14l6-32c4 7 12 12 22 12s18-5 22-12l6 32h14L165 140c15-12 25-35 25-60C190 38 135 10 100 10z"/>
-        </svg>
-      </div>
+      {/* ── Gold arc decoration top-left ── */}
+      <div
+        style={{
+          position: 'absolute', top: 0, left: 0,
+          width: '300px', height: '300px',
+          background: 'radial-gradient(circle at 0% 0%, rgba(201,168,76,0.12) 0%, transparent 65%)',
+          pointerEvents: 'none',
+        }}
+        aria-hidden="true"
+      />
 
-      <div className="wrap pt-28 pb-16 md:pt-32 md:pb-20">
+      <div className="wrap pt-28 pb-16 md:pt-36 md:pb-20">
         <div className="grid lg:grid-cols-[1fr_420px] gap-12 xl:gap-20 items-center">
 
           {/* LEFT: Text content */}
