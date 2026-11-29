@@ -11,7 +11,7 @@ export default function FAQPreview() {
   const preview = faqs.slice(0, 6)
 
   return (
-    <section className="section bg-blue-pale" ref={ref}>
+    <section className="section bg-milk" ref={ref}>
       <div className="wrap">
         <div className="grid lg:grid-cols-5 gap-12 items-start">
           {/* Left column */}
@@ -20,15 +20,15 @@ export default function FAQPreview() {
               inView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
             }`}
           >
-            <span className="tag-blue mb-4">FAQ</span>
-            <h2 className="display-md text-navy mb-4">
+            <span className="tag-dark mb-4">FAQ</span>
+            <h2 className="display-md text-charcoal mb-4">
               Frequently Asked Questions
             </h2>
             <p className="body-lg mb-6">
               Have a question about our practice, services, or what to expect? We've got you
               covered. Find quick answers below.
             </p>
-            <Link to="/faqs" className="btn-navy">
+            <Link to="/faqs" className="btn-dark">
               See All FAQs
               <ArrowRight size={16} />
             </Link>
@@ -46,16 +46,16 @@ export default function FAQPreview() {
                 className="bg-white rounded-xl shadow-card overflow-hidden"
               >
                 <button
-                  className="w-full text-left px-5 py-4 flex items-center justify-between gap-3 hover:bg-blue-pale transition-colors"
+                  className="w-full text-left px-5 py-4 flex items-center justify-between gap-3 hover:bg-milk transition-colors"
                   onClick={() => setOpenIdx(openIdx === i ? null : i)}
                   aria-expanded={openIdx === i}
                 >
-                  <span className="font-semibold text-navy text-sm leading-snug pr-2">
+                  <span className="font-semibold text-charcoal text-sm leading-snug pr-2">
                     {faq.question}
                   </span>
                   <ChevronDown
                     size={16}
-                    className={`flex-shrink-0 text-blue transition-transform duration-300 ${
+                    className={`flex-shrink-0 text-gold-dark transition-transform duration-300 ${
                       openIdx === i ? 'rotate-180' : ''
                     }`}
                   />

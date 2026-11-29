@@ -15,7 +15,7 @@ export default function ReviewsPage() {
   return (
     <main className="page-enter">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-navy to-navy-dark text-white py-20 md:py-28">
+      <section className="bg-gradient-to-br from-charcoal to-charcoal-dark text-white py-20 md:py-28">
         <div className="wrap text-center">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase px-3.5 py-1.5 rounded-full bg-white/10 text-gold mb-5">
             Patient Reviews
@@ -69,11 +69,11 @@ export default function ReviewsPage() {
                 </p>
                 <div className="border-t border-gray-mid pt-4 flex items-center justify-between">
                   <div>
-                    <div className="font-semibold text-navy text-sm">{t.name}</div>
+                    <div className="font-semibold text-charcoal text-sm">{t.name}</div>
                     <div className="text-xs text-gray-dark mt-0.5">{t.location}</div>
                   </div>
                   <div className="text-right">
-                    <div className="text-xs text-blue font-medium">{t.treatment}</div>
+                    <div className="text-xs text-gold-dark font-medium">{t.treatment}</div>
                     <div className="text-xs text-gray-dark mt-0.5">{t.date}</div>
                   </div>
                 </div>
@@ -84,7 +84,7 @@ export default function ReviewsPage() {
       </section>
 
       {/* Leave a review CTA */}
-      <section className="section bg-navy text-white">
+      <section className="section bg-charcoal text-white">
         <div className="wrap text-center">
           <h2 className="display-md text-white mb-5">Share Your Experience</h2>
           <p className="text-white/70 mb-8 max-w-lg mx-auto">

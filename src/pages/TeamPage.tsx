@@ -13,7 +13,7 @@ function TeamCard({ member, delay }: { member: (typeof team)[0]; delay: number }
     >
       <div className="relative h-64 overflow-hidden">
         <img src={member.img} alt={member.name} className="w-full h-full object-cover object-top" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 to-transparent" />
         {member.placeholder && (
           <div className="absolute top-3 right-3 bg-gold text-white text-xs font-bold px-2.5 py-1 rounded-full">
             Placeholder
@@ -27,7 +27,7 @@ function TeamCard({ member, delay }: { member: (typeof team)[0]; delay: number }
       <div className="p-6">
         {member.license && (
           <div className="flex items-center gap-2 text-xs text-gray-dark mb-3 italic">
-            <Shield size={12} className="text-blue flex-shrink-0" />
+            <Shield size={12} className="text-gold-dark flex-shrink-0" />
             {member.license}
           </div>
         )}
@@ -37,7 +37,7 @@ function TeamCard({ member, delay }: { member: (typeof team)[0]; delay: number }
         </div>
         <div className="flex flex-wrap gap-2">
           {member.specialties.map((s) => (
-            <span key={s} className="text-xs bg-blue-pale text-navy font-semibold px-2.5 py-1 rounded-full">
+            <span key={s} className="text-xs bg-milk text-charcoal font-semibold px-2.5 py-1 rounded-full">
               {s}
             </span>
           ))}
@@ -51,7 +51,7 @@ export default function TeamPage() {
   return (
     <main className="page-enter">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-navy to-navy-dark text-white py-20 md:py-28">
+      <section className="bg-gradient-to-br from-charcoal to-charcoal-dark text-white py-20 md:py-28">
         <div className="wrap text-center">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase px-3.5 py-1.5 rounded-full bg-white/10 text-gold mb-5">
             Our Team
@@ -85,11 +85,11 @@ export default function TeamPage() {
       </section>
 
       {/* TSBDE note */}
-      <section className="section bg-blue-pale">
+      <section className="section bg-milk">
         <div className="wrap max-w-3xl">
           <div className="bg-white rounded-2xl p-8 shadow-card text-center">
-            <Shield size={32} className="text-blue mx-auto mb-4" />
-            <h2 className="font-display font-bold text-navy text-lg mb-3">
+            <Shield size={32} className="text-gold-dark mx-auto mb-4" />
+            <h2 className="font-display font-bold text-charcoal text-lg mb-3">
               Texas State Board of Dental Examiners
             </h2>
             <p className="text-gray-text text-sm leading-relaxed mb-4">
@@ -101,7 +101,7 @@ export default function TeamPage() {
               href="https://tsbde.texas.gov"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-navy inline-flex"
+              className="btn-dark inline-flex"
             >
               Verify Licences on TSBDE.texas.gov
               <ExternalLink size={14} />
@@ -111,7 +111,7 @@ export default function TeamPage() {
       </section>
 
       {/* CTA */}
-      <section className="section bg-navy text-white">
+      <section className="section bg-charcoal text-white">
         <div className="wrap text-center">
           <h2 className="display-md text-white mb-5">Ready to Meet Our Team?</h2>
           <p className="text-white/70 mb-8 max-w-lg mx-auto">

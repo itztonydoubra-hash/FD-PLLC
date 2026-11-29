@@ -29,7 +29,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-gradient-to-b from-navy-dark to-navy text-white">
+    <footer className="bg-gradient-to-b from-charcoal-dark to-charcoal text-white">
       {/* Emergency box */}
       <div className="bg-red-700 py-4">
         <div className="wrap flex flex-col sm:flex-row items-center justify-between gap-3">
@@ -63,7 +63,7 @@ export default function Footer() {
                 <div className="font-display font-bold text-white text-base leading-tight">
                   TD Family Dentistry
                 </div>
-                <div className="text-blue-light text-xs leading-tight">PLLC</div>
+                <div className="text-gold-dark-light text-xs leading-tight">PLLC</div>
               </div>
             </div>
             <p className="text-white/70 text-sm leading-relaxed mb-4">

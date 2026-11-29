@@ -75,7 +75,7 @@ export default function FloatingUI() {
       {/* Scroll to top */}
       <button
         onClick={scrollToTop}
-        className={`fixed bottom-[160px] right-[22px] z-50 w-10 h-10 rounded-full bg-white border-2 border-navy text-navy flex items-center justify-center shadow-card hover:bg-navy hover:text-white transition-all duration-300 ${
+        className={`fixed bottom-[160px] right-[22px] z-50 w-10 h-10 rounded-full bg-white border-2 border-charcoal text-charcoal flex items-center justify-center shadow-card hover:bg-charcoal hover:text-white transition-all duration-300 ${
           showTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
         aria-label="Scroll to top"

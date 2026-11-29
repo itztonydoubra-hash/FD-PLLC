@@ -25,7 +25,7 @@ export default function BookingCTA() {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.15 })
 
   return (
-    <section className="section bg-gradient-to-br from-navy via-navy-dark to-navy-dark" ref={ref}>
+    <section className="section bg-gradient-to-br from-charcoal via-charcoal-dark to-charcoal-dark" ref={ref}>
       <div className="wrap">
         {/* Header */}
         <div

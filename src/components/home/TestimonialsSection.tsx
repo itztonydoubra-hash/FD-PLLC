@@ -38,17 +38,17 @@ export default function TestimonialsSection() {
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
         >
-          <span className="tag-blue mb-4">Patient Reviews</span>
-          <h2 className="display-lg text-navy mb-4">What Our Patients Say</h2>
+          <span className="tag-dark mb-4">Patient Reviews</span>
+          <h2 className="display-lg text-charcoal mb-4">What Our Patients Say</h2>
 
           {/* Google rating badge */}
-          <div className="inline-flex items-center gap-3 bg-blue-pale rounded-2xl px-6 py-3">
+          <div className="inline-flex items-center gap-3 bg-milk rounded-2xl px-6 py-3">
             <div className="flex">
               {[1, 2, 3, 4, 5].map((i) => (
                 <Star key={i} size={18} fill="#d4a017" stroke="none" />
               ))}
             </div>
-            <span className="font-display font-bold text-navy text-xl">
+            <span className="font-display font-bold text-charcoal text-xl">
               {practice.google.rating}
             </span>
             <span className="text-gray-text text-sm">
@@ -65,7 +65,7 @@ export default function TestimonialsSection() {
 
         {/* Featured testimonial carousel */}
         <div
-          className={`bg-gradient-to-br from-navy to-navy-dark rounded-3xl p-8 md:p-12 mb-10 relative transition-all duration-700 delay-200 ${
+          className={`bg-gradient-to-br from-charcoal to-charcoal-dark rounded-3xl p-8 md:p-12 mb-10 relative transition-all duration-700 delay-200 ${
             inView ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
           }`}
         >
@@ -128,7 +128,7 @@ export default function TestimonialsSection() {
               <p className="text-gray-text text-sm leading-relaxed mt-3 mb-4 italic line-clamp-4">
                 {t.text}
               </p>
-              <div className="font-semibold text-navy text-sm">{t.name}</div>
+              <div className="font-semibold text-charcoal text-sm">{t.name}</div>
               <div className="text-xs text-gray-dark mt-0.5">{t.location}</div>
             </div>
           ))}
@@ -136,7 +136,7 @@ export default function TestimonialsSection() {
 
         {/* CTA row */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link to="/reviews" className="btn-navy">
+          <Link to="/reviews" className="btn-dark">
             Read All Reviews
           </Link>
           <a

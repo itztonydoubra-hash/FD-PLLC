@@ -11,7 +11,7 @@ export default function ServicesPreview() {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
 
   return (
-    <section className="section bg-blue-pale" ref={ref}>
+    <section className="section bg-milk" ref={ref}>
       <div className="wrap">
         {/* Header */}
         <div
@@ -19,8 +19,8 @@ export default function ServicesPreview() {
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
         >
-          <span className="tag-blue mb-4">Our Services</span>
-          <h2 className="display-lg text-navy mb-4">
+          <span className="tag-dark mb-4">Our Services</span>
+          <h2 className="display-lg text-charcoal mb-4">
             Comprehensive Dental Care Under One Roof
           </h2>
           <p className="body-lg max-w-2xl mx-auto">
@@ -46,7 +46,7 @@ export default function ServicesPreview() {
                   alt={service.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent" />
                 {service.popular && (
                   <div className="absolute top-3 right-3 bg-gold text-white text-xs font-bold px-2.5 py-1 rounded-full">
                     Popular
@@ -57,7 +57,7 @@ export default function ServicesPreview() {
 
               {/* Content */}
               <div className="p-5">
-                <h3 className="font-display font-bold text-navy text-base mb-2">
+                <h3 className="font-display font-bold text-charcoal text-base mb-2">
                   {service.name}
                 </h3>
                 <p className="text-gray-text text-sm leading-relaxed mb-4">
@@ -65,7 +65,7 @@ export default function ServicesPreview() {
                 </p>
                 <Link
                   to={`/services/${service.id}`}
-                  className="inline-flex items-center gap-1.5 text-blue font-semibold text-sm hover:text-navy transition-colors group/link"
+                  className="inline-flex items-center gap-1.5 text-gold-dark font-semibold text-sm hover:text-charcoal transition-colors group/link"
                 >
                   Learn More
                   <ArrowRight
@@ -84,7 +84,7 @@ export default function ServicesPreview() {
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
-          <Link to="/services" className="btn-navy">
+          <Link to="/services" className="btn-dark">
             View All Services
             <ArrowRight size={16} />
           </Link>

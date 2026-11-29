@@ -1,14 +1,48 @@
+/** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        navy:   { DEFAULT: '#1a4a7a', dark: '#0f2d4a', light: '#2d6aa8', pale: '#e8f1fa' },
-        blue:   { DEFAULT: '#2d7dd2', dark: '#1a5fa8', light: '#5b9fe8', pale: '#e8f4fd' },
-        gold:   { DEFAULT: '#d4a017', dark: '#a67c10', light: '#f0c44a', pale: '#fdf6e3' },
-        gray:   { light: '#f8f9fa', mid: '#e9ecef', dark: '#6c757d', text: '#4a4a4a' },
-        white:  '#ffffff',
-        ink:    '#1a1a1a',
+        // ── Milk & White palette — ZERO blue ──────────────────
+        milk:  {
+          DEFAULT: '#fafaf8',
+          warm:    '#f5f4f0',
+          dark:    '#eeede8',
+          border:  '#e8e6e0',
+        },
+        // ── Charcoal — replaces all navy/blue ─────────────────
+        charcoal: {
+          DEFAULT: '#2c2c2c',
+          light:   '#4a4a4a',
+          mid:     '#6b6b6b',
+          pale:    '#f5f4f2',
+        },
+        // ── Gold — the ONLY accent colour ─────────────────────
+        gold: {
+          DEFAULT: '#c9a84c',
+          dark:    '#a07830',
+          light:   '#e8c96a',
+          pale:    '#fdf8ec',
+          mid:     '#d4a017',
+        },
+        // ── Warm greys ────────────────────────────────────────
+        warm: {
+          50:  '#fafaf8',
+          100: '#f5f4f0',
+          200: '#eeede8',
+          300: '#e0ddd5',
+          400: '#c8c4b8',
+          500: '#a09890',
+          600: '#706860',
+          700: '#504840',
+          800: '#302820',
+          900: '#1a1208',
+        },
+        // ── Keep white/ink for base ────────────────────────────
+        white: '#ffffff',
+        ink:   '#1a1a1a',
+        mist:  '#f9f9f7',
       },
       fontFamily: {
         sans:    ['Lato', 'system-ui', 'sans-serif'],
@@ -21,7 +55,6 @@ export default {
         'slide-left':  'slideLeft 0.6s ease-out forwards',
         'float':       'float 6s ease-in-out infinite',
         'pulse-soft':  'pulseSoft 2s ease-in-out infinite',
-        'bounce-soft': 'bounceSoft 2s ease-in-out infinite',
       },
       keyframes: {
         fadeUp:     { from:{ opacity:'0', transform:'translateY(30px)' }, to:{ opacity:'1', transform:'translateY(0)' } },
@@ -30,14 +63,14 @@ export default {
         slideLeft:  { from:{ opacity:'0', transform:'translateX(30px)' }, to:{ opacity:'1', transform:'translateX(0)' } },
         float:      { '0%,100%':{ transform:'translateY(0)' }, '50%':{ transform:'translateY(-15px)' } },
         pulseSoft:  { '0%,100%':{ opacity:'1' }, '50%':{ opacity:'0.6' } },
-        bounceSoft: { '0%,100%':{ transform:'translateY(0)' }, '50%':{ transform:'translateY(-8px)' } },
       },
       boxShadow: {
-        'card':   '0 2px 20px rgba(0,0,0,0.07)',
-        'card-lg':'0 8px 40px rgba(0,0,0,0.12)',
-        'blue':   '0 4px 20px rgba(45,125,210,0.2)',
-        'blue-lg':'0 8px 40px rgba(45,125,210,0.3)',
-        'gold':   '0 4px 20px rgba(212,160,23,0.25)',
+        'card':     '0 2px 20px rgba(0,0,0,0.06)',
+        'card-lg':  '0 8px 40px rgba(0,0,0,0.10)',
+        'gold':     '0 4px 20px rgba(201,168,76,0.25)',
+        'gold-lg':  '0 8px 40px rgba(201,168,76,0.35)',
+        'warm':     '0 4px 20px rgba(0,0,0,0.08)',
+        'warm-lg':  '0 12px 48px rgba(0,0,0,0.14)',
       },
       borderRadius: { '2xl': '1rem', '3xl': '1.5rem', '4xl': '2rem' },
     },

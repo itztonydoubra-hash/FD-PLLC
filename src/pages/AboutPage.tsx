@@ -13,7 +13,7 @@ const values = [
 function HeroSection() {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
   return (
-    <section className="bg-gradient-to-br from-navy to-navy-dark text-white py-20 md:py-28" ref={ref}>
+    <section className="bg-gradient-to-br from-charcoal to-charcoal-dark text-white py-20 md:py-28" ref={ref}>
       <div className={`wrap text-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
         <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase px-3.5 py-1.5 rounded-full bg-white/10 text-gold mb-5">
           About Us
@@ -35,18 +35,18 @@ function MissionSection() {
       <div className="wrap">
         <div className={`grid lg:grid-cols-2 gap-12 items-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <div>
-            <span className="tag-navy mb-4">Our Mission</span>
-            <h2 className="display-md text-navy mb-5">Working Together Towards Excellence</h2>
+            <span className="tag-dark mb-4">Our Mission</span>
+            <h2 className="display-md text-charcoal mb-5">Working Together Towards Excellence</h2>
             <p className="body-lg mb-6">{practice.mission}</p>
             <ul className="space-y-3 mb-8">
               {practice.commitments.map((c) => (
                 <li key={c} className="flex items-start gap-3 text-sm text-gray-text">
-                  <CheckCircle size={16} className="text-blue mt-0.5 flex-shrink-0" />
+                  <CheckCircle size={16} className="text-gold-dark mt-0.5 flex-shrink-0" />
                   {c}
                 </li>
               ))}
             </ul>
-            <Link to="/team" className="btn-navy">Meet Our Team <ArrowRight size={16} /></Link>
+            <Link to="/team" className="btn-dark">Meet Our Team <ArrowRight size={16} /></Link>
           </div>
           <div className="rounded-3xl overflow-hidden shadow-card-lg aspect-[4/3]">
             <img
@@ -64,11 +64,11 @@ function MissionSection() {
 function ValuesSection() {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
   return (
-    <section className="section bg-blue-pale" ref={ref}>
+    <section className="section bg-milk" ref={ref}>
       <div className="wrap">
         <div className={`text-center mb-12 transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          <span className="tag-blue mb-4">Our Values</span>
-          <h2 className="display-md text-navy">The Principles That Guide Our Practice</h2>
+          <span className="tag-dark mb-4">Our Values</span>
+          <h2 className="display-md text-charcoal">The Principles That Guide Our Practice</h2>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {values.map((v, i) => (
@@ -77,10 +77,10 @@ function ValuesSection() {
               className={`bg-white rounded-2xl p-6 shadow-card hover:shadow-card-lg hover:-translate-y-1 transition-all duration-500 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
               style={{ transitionDelay: `${i * 100}ms` }}
             >
-              <div className="w-11 h-11 bg-blue-pale rounded-xl flex items-center justify-center mb-4">
-                <v.icon size={20} className="text-blue" />
+              <div className="w-11 h-11 bg-milk rounded-xl flex items-center justify-center mb-4">
+                <v.icon size={20} className="text-gold-dark" />
               </div>
-              <h3 className="font-display font-bold text-navy text-sm mb-2">{v.title}</h3>
+              <h3 className="font-display font-bold text-charcoal text-sm mb-2">{v.title}</h3>
               <p className="text-gray-text text-sm leading-relaxed">{v.desc}</p>
             </div>
           ))}
@@ -102,15 +102,15 @@ export default function AboutPage() {
         <div className="wrap">
           <div className="max-w-3xl mx-auto text-center">
             <span className="tag-gold mb-4">Regulatory Compliance</span>
-            <h2 className="display-md text-navy mb-8">Licensed, Regulated & Fully Compliant</h2>
+            <h2 className="display-md text-charcoal mb-8">Licensed, Regulated & Fully Compliant</h2>
             <div className="grid sm:grid-cols-3 gap-6 text-left">
               {[
                 { title: 'TSBDE Regulated', desc: 'Regulated by the Texas State Board of Dental Examiners. All dentists hold valid Texas dental licences.' },
                 { title: 'HIPAA Compliant', desc: 'Your personal health information is protected under strict HIPAA patient privacy regulations.' },
                 { title: 'ADA Member', desc: 'Our practice follows the ethical guidelines of the American Dental Association.' },
               ].map((item) => (
-                <div key={item.title} className="bg-blue-pale rounded-2xl p-5">
-                  <div className="font-display font-bold text-navy text-sm mb-2">{item.title}</div>
+                <div key={item.title} className="bg-milk rounded-2xl p-5">
+                  <div className="font-display font-bold text-charcoal text-sm mb-2">{item.title}</div>
                   <p className="text-gray-text text-xs leading-relaxed">{item.desc}</p>
                 </div>
               ))}
@@ -120,7 +120,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="section bg-navy text-white">
+      <section className="section bg-charcoal text-white">
         <div className="wrap text-center">
           <h2 className="display-md text-white mb-5">Ready to Experience the Difference?</h2>
           <p className="text-white/70 mb-8 max-w-lg mx-auto">

@@ -48,7 +48,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50">
       {/* Top bar */}
-      <div className="bg-navy text-white text-xs py-2">
+      <div className="bg-charcoal text-white text-xs py-2">
         <div className="wrap flex items-center justify-between gap-4">
           <span className="hidden sm:inline font-semibold tracking-wide">
             ✅ Accepting New Patients in Katy, TX
@@ -72,16 +72,16 @@ export default function Navbar() {
         <div className="wrap flex items-center justify-between h-16 md:h-18">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 flex-shrink-0">
-            <div className="w-9 h-9 bg-navy rounded-lg flex items-center justify-center">
+            <div className="w-9 h-9 bg-charcoal rounded-lg flex items-center justify-center">
               <svg viewBox="0 0 24 24" fill="white" className="w-5 h-5">
                 <path d="M12 3c-1.2 0-2.2.5-2.9 1.2C8.4 3.5 7.4 3 6.2 3 4.1 3 2.5 4.8 2.5 7c0 1.8.6 3.4 1.6 4.7L7 19c.4 1.2 1.2 2.4 2 2.4.6 0 1.2-.6 1.6-1.4L12 17l1.4 3c.4.8 1 1.4 1.6 1.4.8 0 1.6-1.2 2-2.4l2.9-7.3C20.9 10.4 21.5 8.8 21.5 7c0-2.2-1.6-4-3.7-4-1.2 0-2.2.5-2.9 1.2C14.2 3.5 13.2 3 12 3z" />
               </svg>
             </div>
             <div>
-              <div className="font-display font-bold text-navy text-base leading-tight">
+              <div className="font-display font-bold text-charcoal text-base leading-tight">
                 TD Family Dentistry
               </div>
-              <div className="text-blue text-xs font-semibold leading-tight">PLLC</div>
+              <div className="text-gold-dark text-xs font-semibold leading-tight">PLLC</div>
             </div>
           </Link>
 
@@ -100,8 +100,8 @@ export default function Navbar() {
                     className={({ isActive }) =>
                       `flex items-center gap-1 px-3 py-2 text-sm font-semibold rounded-md transition-colors duration-200 ${
                         isActive
-                          ? 'text-navy bg-blue-pale'
-                          : 'text-ink hover:text-navy hover:bg-gray-light'
+                          ? 'text-charcoal bg-milk'
+                          : 'text-ink hover:text-charcoal hover:bg-gray-light'
                       }`
                     }
                   >
@@ -120,8 +120,8 @@ export default function Navbar() {
                           className={({ isActive }) =>
                             `block px-4 py-2.5 text-sm transition-colors duration-200 ${
                               isActive
-                                ? 'text-navy bg-blue-pale font-semibold'
-                                : 'text-ink hover:bg-blue-pale hover:text-navy'
+                                ? 'text-charcoal bg-milk font-semibold'
+                                : 'text-ink hover:bg-milk hover:text-charcoal'
                             }`
                           }
                         >
@@ -142,8 +142,8 @@ export default function Navbar() {
                           ? 'text-white bg-red-600'
                           : 'text-red-600 hover:bg-red-50 font-bold'
                         : isActive
-                          ? 'text-navy bg-blue-pale'
-                          : 'text-ink hover:text-navy hover:bg-gray-light'
+                          ? 'text-charcoal bg-milk'
+                          : 'text-ink hover:text-charcoal hover:bg-gray-light'
                     }`
                   }
                 >
@@ -182,15 +182,15 @@ export default function Navbar() {
                         link.emergency
                           ? 'text-red-600 hover:bg-red-50'
                           : isActive
-                            ? 'text-white bg-navy'
-                            : 'text-ink hover:bg-blue-pale hover:text-navy'
+                            ? 'text-white bg-charcoal'
+                            : 'text-ink hover:bg-milk hover:text-charcoal'
                       }`
                     }
                   >
                     {link.label}
                   </NavLink>
                   {link.children && (
-                    <div className="ml-4 mt-1 space-y-0.5 border-l-2 border-blue-pale pl-3">
+                    <div className="ml-4 mt-1 space-y-0.5 border-l-2 border-gold-pale pl-3">
                       {link.children.slice(1).map((child) => (
                         <NavLink
                           key={child.to}
@@ -198,8 +198,8 @@ export default function Navbar() {
                           className={({ isActive }) =>
                             `block px-3 py-2 text-xs font-medium rounded-md transition-colors ${
                               isActive
-                                ? 'text-navy font-semibold'
-                                : 'text-gray-text hover:text-navy'
+                                ? 'text-charcoal font-semibold'
+                                : 'text-gray-text hover:text-charcoal'
                             }`
                           }
                         >

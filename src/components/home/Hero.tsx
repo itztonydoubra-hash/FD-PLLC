@@ -10,7 +10,7 @@ const LOGOS = [
     full: 'American Dental Association',
     color: '#1a5276',
     bg: '#eaf2fb',
-    ring: '#2d7dd2',
+    ring: '#c9a84c',
     description: 'Member',
     icon: (
       <svg viewBox="0 0 60 60" className="w-10 h-10" aria-hidden="true">
@@ -56,14 +56,14 @@ const LOGOS = [
     id: 'agd',
     abbr: 'AGD',
     full: 'Academy of General Dentistry',
-    color: '#154360',
+    color: '#2c2c2c',
     bg: '#eaf1fb',
-    ring: '#1a4a7a',
+    ring: '#2c2c2c',
     description: 'Member',
     icon: (
       <svg viewBox="0 0 60 60" className="w-10 h-10" aria-hidden="true">
         {/* Triangle / A shape */}
-        <polygon points="30,6 56,52 4,52" fill="#154360" />
+        <polygon points="30,6 56,52 4,52" fill="#2c2c2c" />
         <text x="50%" y="68%" dominantBaseline="middle" textAnchor="middle"
           fill="white" fontSize="12" fontFamily="Georgia, serif" fontWeight="bold">AGD</text>
       </svg>
@@ -132,18 +132,18 @@ function OrbitingLogos() {
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="relative">
           {/* Pulsing glow */}
-          <div className="absolute inset-0 rounded-full bg-navy/8 animate-ping"
+          <div className="absolute inset-0 rounded-full bg-charcoal/8 animate-ping"
                style={{ animationDuration: '3s' }} aria-hidden="true"/>
           {/* Inner circle */}
           <div className="relative w-24 h-24 rounded-full bg-white shadow-lg border-2 border-gray-100
                           flex flex-col items-center justify-center text-center px-2">
             <svg viewBox="0 0 36 42" className="w-8 h-8 mb-1" aria-hidden="true">
               <path d="M18 2C11 2 5 7.5 5 15c0 5 2.2 9.5 5.5 12L13 36h2l1-5.5c.9 1.3 2.5 2.2 4.5 2.2s3.6-.9 4.5-2.2L26 36h2l2.5-9C31.8 24.5 31 20 31 15c0-7.5-6-13-13-13z"
-                fill="#1a4a7a"/>
+                fill="#2c2c2c"/>
               <circle cx="13.5" cy="16" r="2" fill="#d4a017"/>
               <circle cx="22.5" cy="16" r="2" fill="#d4a017"/>
             </svg>
-            <span className="font-display font-bold text-navy text-[9px] leading-tight">TD Family<br/>Dentistry</span>
+            <span className="font-display font-bold text-charcoal text-[9px] leading-tight">TD Family<br/>Dentistry</span>
           </div>
         </div>
       </div>
@@ -221,7 +221,7 @@ function OrbitingLogos() {
       {/* ── "5 Memberships" label ── */}
       <div className="absolute -bottom-8 left-0 right-0 flex justify-center">
         <span className="inline-flex items-center gap-1.5 text-xs text-gray-dark font-semibold">
-          <Shield size={12} className="text-navy" aria-hidden="true"/>
+          <Shield size={12} className="text-charcoal" aria-hidden="true"/>
           5 Professional Memberships
         </span>
       </div>
@@ -269,7 +269,7 @@ export default function Hero() {
         <div
           className="absolute inset-0 opacity-[0.025] pointer-events-none"
           style={{
-            backgroundImage: 'radial-gradient(circle, #1a4a7a 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(circle, #2c2c2c 1px, transparent 1px)',
             backgroundSize: '32px 32px',
           }}
           aria-hidden="true"
@@ -277,7 +277,7 @@ export default function Hero() {
 
         {/* Very light tooth watermark */}
         <div className="absolute -right-16 -top-16 opacity-[0.03] pointer-events-none" aria-hidden="true">
-          <svg viewBox="0 0 200 240" className="w-72 h-80" fill="#1a4a7a">
+          <svg viewBox="0 0 200 240" className="w-72 h-80" fill="#2c2c2c">
             <path d="M100 10C65 10 30 38 30 80c0 25 10 48 25 60L68 200h14l6-32c4 7 12 12 22 12s18-5 22-12l6 32h14L165 140c15-12 25-35 25-60C190 38 135 10 100 10z"/>
           </svg>
         </div>
@@ -288,8 +288,8 @@ export default function Hero() {
             {/* ── LEFT: Text + orbiting logos ── */}
             <div>
               {/* Top pill */}
-              <div className="inline-flex items-center gap-2 bg-navy/5 border border-navy/10
-                              rounded-full px-4 py-1.5 text-xs font-bold text-navy mb-6
+              <div className="inline-flex items-center gap-2 bg-charcoal/5 border border-charcoal/10
+                              rounded-full px-4 py-1.5 text-xs font-bold text-charcoal mb-6
                               uppercase tracking-widest">
                 <MapPin size={12} className="text-gold" aria-hidden="true"/>
                 Katy, TX · Westheimer Pkwy
@@ -300,7 +300,7 @@ export default function Hero() {
                   style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.6rem)' }}>
                 Uncompromising<br />
                 <span style={{
-                  background: 'linear-gradient(90deg, #1a4a7a 30%, #d4a017 100%)',
+                  background: 'linear-gradient(90deg, #2c2c2c 30%, #d4a017 100%)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
@@ -445,7 +445,7 @@ export default function Hero() {
                 your appointment time. Can't wait? Call us directly:
               </p>
               <a href={`tel:${practice.contact.phoneRaw}`}
-                 className="btn-navy inline-flex mb-8">
+                 className="btn-dark inline-flex mb-8">
                 <Phone size={15} aria-hidden="true"/>
                 {practice.contact.phone}
               </a>
@@ -458,7 +458,7 @@ export default function Hero() {
                   { n: '3', t: 'Your appointment', d: 'Arrive and we do the rest.' },
                 ].map(s => (
                   <div key={s.n} className="flex items-start gap-4">
-                    <div className="w-8 h-8 rounded-full bg-navy text-white flex items-center justify-center
+                    <div className="w-8 h-8 rounded-full bg-charcoal text-white flex items-center justify-center
                                     font-bold text-sm flex-shrink-0">
                       {s.n}
                     </div>
@@ -559,7 +559,7 @@ export default function Hero() {
 
                     <p className="text-gray-dark text-xs text-center leading-tight">
                       By submitting you agree to our{' '}
-                      <a href="/privacy-policy" className="underline hover:text-navy transition-colors">
+                      <a href="/privacy-policy" className="underline hover:text-charcoal transition-colors">
                         Privacy Policy
                       </a>.
                       We will never share your information.

@@ -46,8 +46,8 @@ export default function WhyChooseUs() {
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
         >
-          <span className="tag-navy mb-4">Why Choose Us</span>
-          <h2 className="display-lg text-navy mb-4">
+          <span className="tag-dark mb-4">Why Choose Us</span>
+          <h2 className="display-lg text-charcoal mb-4">
             6 Reasons Katy Families Choose TD Family Dentistry
           </h2>
           <p className="body-lg max-w-2xl mx-auto">
@@ -66,10 +66,10 @@ export default function WhyChooseUs() {
               }`}
               style={{ transitionDelay: `${i * 100}ms` }}
             >
-              <div className="w-12 h-12 bg-blue-pale rounded-xl flex items-center justify-center mb-4">
-                <reason.icon size={22} className="text-blue" />
+              <div className="w-12 h-12 bg-milk rounded-xl flex items-center justify-center mb-4">
+                <reason.icon size={22} className="text-gold-dark" />
               </div>
-              <h3 className="font-display font-bold text-navy text-base mb-2">
+              <h3 className="font-display font-bold text-charcoal text-base mb-2">
                 {reason.title}
               </h3>
               <p className="text-gray-text text-sm leading-relaxed">{reason.desc}</p>

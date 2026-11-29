@@ -22,7 +22,7 @@ export default function AboutSection() {
                 alt="TD Family Dentistry practice interior"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 to-transparent" />
             </div>
             {/* Floating badge */}
             <div className="absolute -bottom-5 -right-5 bg-gold text-white rounded-2xl p-5 shadow-gold text-center">
@@ -38,7 +38,7 @@ export default function AboutSection() {
             }`}
           >
             <span className="tag-gold mb-4">About Our Practice</span>
-            <h2 className="display-md text-navy mb-4">
+            <h2 className="display-md text-charcoal mb-4">
               Our Mission: Uncompromising Excellence in Dentistry
             </h2>
             <p className="body-lg mb-6">
@@ -47,25 +47,25 @@ export default function AboutSection() {
               throughout Cinco Ranch, Sugar Land, Richmond, and beyond.
             </p>
 
-            <div className="bg-blue-pale rounded-2xl p-5 mb-6 border-l-4 border-blue">
-              <p className="text-navy font-semibold text-sm italic leading-relaxed">
+            <div className="bg-milk rounded-2xl p-5 mb-6 border-l-4 border-gold">
+              <p className="text-charcoal font-semibold text-sm italic leading-relaxed">
                 "{practice.mission.split('.')[0]}."
               </p>
             </div>
 
-            <h3 className="font-display font-bold text-navy mb-3 text-base">
+            <h3 className="font-display font-bold text-charcoal mb-3 text-base">
               Our Commitments to You
             </h3>
             <ul className="space-y-2.5 mb-7">
               {practice.commitments.map((c) => (
                 <li key={c} className="flex items-start gap-3 text-sm text-gray-text">
-                  <CheckCircle size={16} className="text-blue mt-0.5 flex-shrink-0" />
+                  <CheckCircle size={16} className="text-gold-dark mt-0.5 flex-shrink-0" />
                   {c}
                 </li>
               ))}
             </ul>
 
-            <Link to="/about" className="btn-navy">
+            <Link to="/about" className="btn-dark">
               Learn More About Us
               <ArrowRight size={16} />
             </Link>

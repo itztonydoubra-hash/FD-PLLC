@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
   return (
     <main className="page-enter">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-navy to-navy-dark text-white py-16 md:py-24">
+      <section className="bg-gradient-to-br from-charcoal to-charcoal-dark text-white py-16 md:py-24">
         <div className="wrap text-center">
           <Shield size={40} className="text-gold mx-auto mb-4" />
           <h1 className="display-lg text-white mb-4">Privacy Policy</h1>
@@ -60,14 +60,14 @@ export default function PrivacyPolicyPage() {
       {/* Content */}
       <section className="section bg-white">
         <div className="wrap-sm">
-          <div className="bg-blue-pale rounded-2xl p-5 mb-8 text-sm text-navy">
+          <div className="bg-milk rounded-2xl p-5 mb-8 text-sm text-charcoal">
             <strong>HIPAA Notice:</strong> As a dental practice, TD Family Dentistry, PLLC is a covered entity under the Health Insurance Portability and Accountability Act (HIPAA). Your protected health information is handled in accordance with HIPAA regulations and our separate Notice of Privacy Practices.
           </div>
 
           <div className="prose max-w-none space-y-8">
             {sections.map((section) => (
               <div key={section.title}>
-                <h2 className="font-display font-bold text-navy text-lg mb-3">{section.title}</h2>
+                <h2 className="font-display font-bold text-charcoal text-lg mb-3">{section.title}</h2>
                 {section.content.split('\n\n').map((para, i) => (
                   <p key={i} className="text-gray-text text-sm leading-relaxed mb-3">{para}</p>
                 ))}
@@ -75,7 +75,7 @@ export default function PrivacyPolicyPage() {
             ))}
           </div>
 
-          <div className="mt-10 bg-navy rounded-2xl p-6 text-white text-center">
+          <div className="mt-10 bg-charcoal rounded-2xl p-6 text-white text-center">
             <Shield size={24} className="text-gold mx-auto mb-3" />
             <p className="text-sm text-white/80">
               TD Family Dentistry, PLLC is regulated by the Texas State Board of Dental Examiners (TSBDE) and complies with all applicable federal and state privacy laws, including HIPAA.

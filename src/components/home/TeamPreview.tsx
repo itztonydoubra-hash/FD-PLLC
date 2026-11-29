@@ -9,7 +9,7 @@ export default function TeamPreview() {
   const doctors = team.filter((m) => m.title === 'DDS' && !m.placeholder)
 
   return (
-    <section className="section bg-navy" ref={ref}>
+    <section className="section bg-charcoal" ref={ref}>
       <div className="wrap">
         {/* Header */}
         <div
@@ -46,7 +46,7 @@ export default function TeamPreview() {
                   alt={member.name}
                   className="w-full h-full object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 to-transparent" />
                 <div className="absolute bottom-4 left-4">
                   <div className="font-display font-bold text-white text-lg leading-tight">
                     {member.name}

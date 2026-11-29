@@ -34,7 +34,7 @@ export default function ContactPage() {
   return (
     <main className="page-enter">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-navy to-navy-dark text-white py-20 md:py-28">
+      <section className="bg-gradient-to-br from-charcoal to-charcoal-dark text-white py-20 md:py-28">
         <div className="wrap text-center">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase px-3.5 py-1.5 rounded-full bg-white/10 text-gold mb-5">
             Contact Us
@@ -53,7 +53,7 @@ export default function ContactPage() {
           <div className="grid sm:grid-cols-3 gap-5">
             <a
               href={`tel:${practice.contact.phoneRaw}`}
-              className="bg-navy text-white rounded-2xl p-6 hover:bg-navy-dark transition-colors text-center"
+              className="bg-charcoal text-white rounded-2xl p-6 hover:bg-charcoal-dark transition-colors text-center"
             >
               <Phone size={28} className="text-gold mx-auto mb-3" />
               <div className="font-display font-bold text-base mb-1">Call Us</div>
@@ -62,10 +62,10 @@ export default function ContactPage() {
             </a>
             <a
               href={`mailto:${practice.contact.email}`}
-              className="bg-blue-pale rounded-2xl p-6 hover:bg-blue/10 transition-colors text-center"
+              className="bg-milk rounded-2xl p-6 hover:bg-gold/10 transition-colors text-center"
             >
-              <Mail size={28} className="text-blue mx-auto mb-3" />
-              <div className="font-display font-bold text-navy text-base mb-1">Email Us</div>
+              <Mail size={28} className="text-gold-dark mx-auto mb-3" />
+              <div className="font-display font-bold text-charcoal text-base mb-1">Email Us</div>
               <div className="text-gray-text text-sm">{practice.contact.email}</div>
               <div className="text-gray-dark text-xs mt-2">We reply within 1 business day</div>
             </a>
@@ -76,7 +76,7 @@ export default function ContactPage() {
               className="bg-gold-pale rounded-2xl p-6 hover:bg-gold/10 transition-colors text-center"
             >
               <MapPin size={28} className="text-gold-dark mx-auto mb-3" />
-              <div className="font-display font-bold text-navy text-base mb-1">Visit Us</div>
+              <div className="font-display font-bold text-charcoal text-base mb-1">Visit Us</div>
               <div className="text-gray-text text-xs">{practice.address.street}</div>
               <div className="text-gray-text text-xs">{practice.address.city}, {practice.address.state} {practice.address.zip}</div>
             </a>
@@ -90,32 +90,32 @@ export default function ContactPage() {
           <div className="grid lg:grid-cols-5 gap-10">
             {/* Contact form */}
             <div className="lg:col-span-3 bg-white rounded-3xl p-8 shadow-card">
-              <h2 className="font-display font-bold text-navy text-xl mb-2">Send Us a Message</h2>
+              <h2 className="font-display font-bold text-charcoal text-xl mb-2">Send Us a Message</h2>
               <p className="text-gray-text text-sm mb-6">Fill in the form and we'll get back to you within 1 business day.</p>
 
               {!submitted ? (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-navy mb-1">Full Name *</label>
+                      <label className="block text-xs font-semibold text-charcoal mb-1">Full Name *</label>
                       <input name="name" value={form.name} onChange={handleChange} required placeholder="Your name" className="field" />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-navy mb-1">Phone *</label>
+                      <label className="block text-xs font-semibold text-charcoal mb-1">Phone *</label>
                       <input name="phone" type="tel" value={form.phone} onChange={handleChange} required placeholder="(281) 000-0000" className="field" />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-navy mb-1">Email Address *</label>
+                    <label className="block text-xs font-semibold text-charcoal mb-1">Email Address *</label>
                     <input name="email" type="email" value={form.email} onChange={handleChange} required placeholder="your@email.com" className="field" />
                   </div>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-navy mb-1">Subject</label>
+                      <label className="block text-xs font-semibold text-charcoal mb-1">Subject</label>
                       <input name="subject" value={form.subject} onChange={handleChange} placeholder="Appointment, question..." className="field" />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-navy mb-1">Patient Type</label>
+                      <label className="block text-xs font-semibold text-charcoal mb-1">Patient Type</label>
                       <select name="patientType" value={form.patientType} onChange={handleChange} className="field">
                         <option value="new">New Patient</option>
                         <option value="existing">Existing Patient</option>
@@ -123,7 +123,7 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-navy mb-1">Message *</label>
+                    <label className="block text-xs font-semibold text-charcoal mb-1">Message *</label>
                     <textarea
                       name="message"
                       value={form.message}
@@ -154,11 +154,11 @@ export default function ContactPage() {
                   <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
                     <CheckCircle size={32} className="text-green-500" />
                   </div>
-                  <h3 className="font-display font-bold text-navy text-xl mb-2">Message Sent!</h3>
+                  <h3 className="font-display font-bold text-charcoal text-xl mb-2">Message Sent!</h3>
                   <p className="text-gray-text text-sm mb-5">
                     Thank you, {form.name}! We'll be in touch within 1 business day.
                   </p>
-                  <a href={`tel:${practice.contact.phoneRaw}`} className="btn-navy">
+                  <a href={`tel:${practice.contact.phoneRaw}`} className="btn-dark">
                     <Phone size={15} /> Or Call: {practice.contact.phone}
                   </a>
                 </div>
@@ -169,15 +169,15 @@ export default function ContactPage() {
             <div className="lg:col-span-2 space-y-6">
               <div className="bg-white rounded-2xl p-6 shadow-card">
                 <div className="flex items-center gap-2 mb-4">
-                  <Clock size={18} className="text-blue" />
-                  <h3 className="font-display font-bold text-navy">Office Hours</h3>
+                  <Clock size={18} className="text-gold-dark" />
+                  <h3 className="font-display font-bold text-charcoal">Office Hours</h3>
                 </div>
                 <table className="w-full text-sm">
                   <tbody>
                     {practice.hours.map((h) => (
                       <tr key={h.day} className="border-b border-gray-mid last:border-0">
                         <td className="py-2.5 text-gray-text">{h.day}</td>
-                        <td className={`py-2.5 text-right font-semibold ${h.closed ? 'text-red-500' : 'text-navy'}`}>
+                        <td className={`py-2.5 text-right font-semibold ${h.closed ? 'text-red-500' : 'text-charcoal'}`}>
                           {h.closed ? 'Closed' : `${h.open} – ${h.close}`}
                         </td>
                       </tr>
@@ -186,7 +186,7 @@ export default function ContactPage() {
                 </table>
               </div>
 
-              <div className="bg-navy rounded-2xl p-6 text-white">
+              <div className="bg-charcoal rounded-2xl p-6 text-white">
                 <h3 className="font-display font-bold mb-3">Emergency Contact</h3>
                 <p className="text-white/70 text-sm mb-4">
                   Dental emergency? Call us immediately — we have same-day slots reserved.
@@ -197,15 +197,15 @@ export default function ContactPage() {
               </div>
 
               {/* Map placeholder */}
-              <div className="bg-blue-pale rounded-2xl overflow-hidden aspect-video flex items-center justify-center">
+              <div className="bg-milk rounded-2xl overflow-hidden aspect-video flex items-center justify-center">
                 <a
                   href={practice.address.mapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-center p-6"
                 >
-                  <MapPin size={32} className="text-navy mx-auto mb-2" />
-                  <div className="font-semibold text-navy text-sm">View on Google Maps</div>
+                  <MapPin size={32} className="text-charcoal mx-auto mb-2" />
+                  <div className="font-semibold text-charcoal text-sm">View on Google Maps</div>
                   <div className="text-gray-text text-xs mt-1">{practice.address.full}</div>
                 </a>
               </div>

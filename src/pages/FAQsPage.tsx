@@ -21,7 +21,7 @@ export default function FAQsPage() {
   return (
     <main className="page-enter">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-navy to-navy-dark text-white py-20 md:py-28">
+      <section className="bg-gradient-to-br from-charcoal to-charcoal-dark text-white py-20 md:py-28">
         <div className="wrap text-center">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest uppercase px-3.5 py-1.5 rounded-full bg-white/10 text-gold mb-5">
             FAQ
@@ -54,8 +54,8 @@ export default function FAQsPage() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 whitespace-nowrap ${
                   activeCategory === cat
-                    ? 'bg-navy text-white shadow-blue'
-                    : 'bg-gray-light text-gray-text hover:bg-blue-pale hover:text-navy'
+                    ? 'bg-charcoal text-white shadow-warm'
+                    : 'bg-gray-light text-gray-text hover:bg-milk hover:text-charcoal'
                 }`}
               >
                 {cat}
@@ -71,7 +71,7 @@ export default function FAQsPage() {
           {filtered.length === 0 ? (
             <div className="text-center py-16 text-gray-text">
               <Search size={40} className="mx-auto mb-4 opacity-30" />
-              <p className="font-semibold text-navy mb-2">No results found</p>
+              <p className="font-semibold text-charcoal mb-2">No results found</p>
               <p className="text-sm">Try a different search term or category.</p>
             </div>
           ) : (
@@ -79,21 +79,21 @@ export default function FAQsPage() {
               {filtered.map((faq) => (
                 <div key={faq.id} className="bg-white rounded-xl shadow-card overflow-hidden">
                   <button
-                    className="w-full text-left px-6 py-5 flex items-start justify-between gap-4 hover:bg-blue-pale transition-colors"
+                    className="w-full text-left px-6 py-5 flex items-start justify-between gap-4 hover:bg-milk transition-colors"
                     onClick={() => setOpenIdx(openIdx === faq.id ? null : faq.id)}
                     aria-expanded={openIdx === faq.id}
                   >
                     <div className="flex-1">
-                      <span className="text-xs font-bold tracking-widest uppercase text-blue mr-2">
+                      <span className="text-xs font-bold tracking-widest uppercase text-gold-dark mr-2">
                         {faq.category}
                       </span>
-                      <span className="font-semibold text-navy text-sm block mt-1">
+                      <span className="font-semibold text-charcoal text-sm block mt-1">
                         {faq.question}
                       </span>
                     </div>
                     <ChevronDown
                       size={16}
-                      className={`flex-shrink-0 text-blue transition-transform duration-300 mt-1 ${
+                      className={`flex-shrink-0 text-gold-dark transition-transform duration-300 mt-1 ${
                         openIdx === faq.id ? 'rotate-180' : ''
                       }`}
                     />
@@ -112,13 +112,13 @@ export default function FAQsPage() {
             </div>
           )}
 
-          <div className="mt-10 text-center bg-blue-pale rounded-2xl p-8">
-            <h3 className="font-display font-bold text-navy text-lg mb-2">Still have a question?</h3>
+          <div className="mt-10 text-center bg-milk rounded-2xl p-8">
+            <h3 className="font-display font-bold text-charcoal text-lg mb-2">Still have a question?</h3>
             <p className="text-gray-text text-sm mb-5">
               Can't find what you're looking for? Our friendly team is happy to help.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a href="tel:+12818297887" className="btn-navy">Call Us: (281) 829-7887</a>
+              <a href="tel:+12818297887" className="btn-dark">Call Us: (281) 829-7887</a>
               <a href="mailto:info@tdfamilydentistry.com" className="btn-outline">Email Us</a>
             </div>
           </div>

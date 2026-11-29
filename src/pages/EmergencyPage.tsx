@@ -88,14 +88,14 @@ export default function EmergencyPage() {
       <section className="section bg-white">
         <div className="wrap">
           <div className="text-center mb-12">
-            <span className="tag-navy mb-4">What Counts as an Emergency?</span>
-            <h2 className="display-md text-navy">8 Common Dental Emergencies We Treat</h2>
+            <span className="tag-dark mb-4">What Counts as an Emergency?</span>
+            <h2 className="display-md text-charcoal">8 Common Dental Emergencies We Treat</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {emergencyTypes.map((type) => (
               <div key={type.title} className="bg-red-50 border border-red-100 rounded-2xl p-5 hover:border-red-300 transition-colors">
                 <div className="text-3xl mb-3">{type.emoji}</div>
-                <h3 className="font-display font-bold text-navy text-sm mb-2">{type.title}</h3>
+                <h3 className="font-display font-bold text-charcoal text-sm mb-2">{type.title}</h3>
                 <p className="text-gray-text text-xs leading-relaxed">{type.desc}</p>
               </div>
             ))}
@@ -104,11 +104,11 @@ export default function EmergencyPage() {
       </section>
 
       {/* Process steps */}
-      <section className="section bg-blue-pale">
+      <section className="section bg-milk">
         <div className="wrap">
           <div className="text-center mb-12">
-            <span className="tag-blue mb-4">Our Emergency Process</span>
-            <h2 className="display-md text-navy">What Happens When You Call</h2>
+            <span className="tag-dark mb-4">Our Emergency Process</span>
+            <h2 className="display-md text-charcoal">What Happens When You Call</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {emergencySteps.map((step) => (
@@ -116,7 +116,7 @@ export default function EmergencyPage() {
                 <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="font-display font-bold text-red-700 text-base">{step.num}</span>
                 </div>
-                <h3 className="font-display font-bold text-navy text-sm mb-2">{step.title}</h3>
+                <h3 className="font-display font-bold text-charcoal text-sm mb-2">{step.title}</h3>
                 <p className="text-gray-text text-xs leading-relaxed">{step.desc}</p>
               </div>
             ))}
@@ -129,7 +129,7 @@ export default function EmergencyPage() {
         <div className="wrap max-w-3xl">
           <div className="text-center mb-10">
             <span className="tag-gold mb-4">First Aid</span>
-            <h2 className="display-md text-navy">Emergency First Aid Tips</h2>
+            <h2 className="display-md text-charcoal">Emergency First Aid Tips</h2>
           </div>
           <div className="space-y-4">
             {[
@@ -138,8 +138,8 @@ export default function EmergencyPage() {
               { title: '👑 Lost Crown', tip: 'If you have the crown, you can temporarily reattach it with dental cement (from a pharmacy) or toothpaste. Avoid chewing on that side. Call us for a same-day appointment.' },
               { title: '🔴 Dental Abscess', tip: 'Rinse with warm salt water to reduce pain. Do NOT attempt to drain the abscess yourself. Seek dental care urgently — dental infections can be life-threatening if not treated.' },
             ].map((item) => (
-              <div key={item.title} className="bg-blue-pale rounded-2xl p-5">
-                <h3 className="font-display font-bold text-navy text-sm mb-2">{item.title}</h3>
+              <div key={item.title} className="bg-milk rounded-2xl p-5">
+                <h3 className="font-display font-bold text-charcoal text-sm mb-2">{item.title}</h3>
                 <p className="text-gray-text text-sm leading-relaxed">{item.tip}</p>
               </div>
             ))}

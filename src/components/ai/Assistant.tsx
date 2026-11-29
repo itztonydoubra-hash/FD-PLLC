@@ -157,8 +157,8 @@ export default function Assistant() {
       {/* Toggle button */}
       <button
         onClick={() => setOpen(!open)}
-        className={`fixed bottom-20 right-5 z-[70] w-14 h-14 rounded-full shadow-blue-lg flex items-center justify-center transition-all duration-300 ${
-          open ? 'bg-red-500' : 'bg-navy'
+        className={`fixed bottom-20 right-5 z-[70] w-14 h-14 rounded-full shadow-warm-lg flex items-center justify-center transition-all duration-300 ${
+          open ? 'bg-red-500' : 'bg-charcoal'
         }`}
         aria-label={open ? 'Close assistant' : 'Open dental assistant'}
       >
@@ -169,7 +169,7 @@ export default function Assistant() {
       {open && (
         <div className="fixed bottom-40 right-5 z-[70] w-80 sm:w-96 bg-white rounded-3xl shadow-card-lg border border-gray-mid flex flex-col overflow-hidden max-h-[500px]">
           {/* Header */}
-          <div className="bg-navy px-5 py-4 flex items-center gap-3">
+          <div className="bg-charcoal px-5 py-4 flex items-center gap-3">
             <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
               <Bot size={16} className="text-white" />
             </div>
@@ -205,8 +205,8 @@ export default function Assistant() {
                 <div
                   className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-line leading-relaxed ${
                     msg.from === 'user'
-                      ? 'bg-navy text-white rounded-br-sm'
-                      : 'bg-blue-pale text-ink rounded-bl-sm'
+                      ? 'bg-charcoal text-white rounded-br-sm'
+                      : 'bg-milk text-ink rounded-bl-sm'
                   }`}
                 >
                   {msg.text}
@@ -223,7 +223,7 @@ export default function Assistant() {
                 <button
                   key={chip}
                   onClick={() => send(chip)}
-                  className="text-xs bg-blue-pale text-navy font-semibold px-3 py-1.5 rounded-full hover:bg-navy hover:text-white transition-colors"
+                  className="text-xs bg-milk text-charcoal font-semibold px-3 py-1.5 rounded-full hover:bg-charcoal hover:text-white transition-colors"
                 >
                   {chip}
                 </button>
@@ -237,12 +237,12 @@ export default function Assistant() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask a question..."
-              className="flex-1 px-3 py-2 rounded-lg bg-gray-light text-sm text-ink placeholder:text-gray-dark focus:outline-none focus:ring-2 focus:ring-blue"
+              className="flex-1 px-3 py-2 rounded-lg bg-gray-light text-sm text-ink placeholder:text-gray-dark focus:outline-none focus:ring-2 focus:ring-gold"
             />
             <button
               type="submit"
               disabled={!input.trim()}
-              className="w-9 h-9 bg-navy rounded-lg flex items-center justify-center text-white hover:bg-blue transition-colors disabled:opacity-40"
+              className="w-9 h-9 bg-charcoal rounded-lg flex items-center justify-center text-white hover:bg-gold transition-colors disabled:opacity-40"
               aria-label="Send message"
             >
               <Send size={15} />
