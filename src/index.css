@@ -8,11 +8,12 @@
   html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
   body { font-family: 'Lato', system-ui, sans-serif; color: #1a1a1a; background: #fff; overflow-x: hidden; }
   h1,h2,h3,h4,h5,h6 { font-family: 'Raleway', system-ui, sans-serif; }
-  :focus-visible { outline: 2px solid #2d7dd2; outline-offset: 3px; border-radius: 4px; }
-  ::selection { background: #e8f4fd; color: #1a4a7a; }
+  :focus-visible { outline: 2px solid #1a4a7a; outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: #fef9ec; color: #1a1a1a; }
   ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-track { background: #f8f9fa; }
+  ::-webkit-scrollbar-track { background: #fafaf8; }
   ::-webkit-scrollbar-thumb { background: #1a4a7a; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #d4a017; }
 }
 
 @layer components {
@@ -59,7 +60,7 @@
 
 .skip-nav { position:absolute; top:-50px; left:16px; background:#1a4a7a; color:#fff; padding:10px 18px; border-radius:0 0 10px 10px; font-size:14px; font-weight:600; text-decoration:none; z-index:9999; transition:top 0.2s; }
 .skip-nav:focus { top:0; }
-.progress-bar { position:fixed; top:0; left:0; height:3px; z-index:9999; background:linear-gradient(90deg,#1a4a7a,#2d7dd2); transition:width 0.1s linear; }
+.progress-bar { position:fixed; top:0; left:0; height:3px; z-index:9999; background:linear-gradient(90deg,#1a4a7a,#d4a017); transition:width 0.1s linear; }
 .wa-btn { position:fixed; bottom:90px; right:20px; z-index:60; width:52px; height:52px; border-radius:50%; background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(37,211,102,0.4); transition:transform 0.3s; }
 .wa-btn:hover { transform:scale(1.1); }
 .chat-btn { position:fixed; bottom:20px; right:20px; z-index:60; width:52px; height:52px; border-radius:50%; background:#1a4a7a; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(26,74,122,0.4); transition:transform 0.3s; }
