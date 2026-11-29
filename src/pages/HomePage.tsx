@@ -7,6 +7,7 @@ import TestimonialsSection from '../components/home/TestimonialsSection'
 import WhyChooseUs from '../components/home/WhyChooseUs'
 import FAQPreview from '../components/home/FAQPreview'
 import BookingCTA from '../components/home/BookingCTA'
+import AppointmentForm from '../components/home/AppointmentForm'
 
 export default function HomePage() {
   return (
@@ -20,6 +21,8 @@ export default function HomePage() {
       <WhyChooseUs />
       <FAQPreview />
       <BookingCTA />
+      {/* ── Appointment form is THE LAST section before footer ── */}
+      <AppointmentForm />
     </main>
   )
 }
