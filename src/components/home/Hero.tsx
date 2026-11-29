@@ -255,7 +255,7 @@ export default function Hero() {
         </svg>
       </div>
 
-      <div className="wrap py-16 md:py-20">
+      <div className="wrap pt-28 pb-16 md:pt-32 md:pb-20">
         <div className="grid lg:grid-cols-[1fr_420px] gap-12 xl:gap-20 items-center">
 
           {/* LEFT: Text content */}

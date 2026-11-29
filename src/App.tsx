@@ -19,37 +19,49 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 
 function ScrollReset() {
   const { pathname } = useLocation()
-  useEffect(() => {
-    window.scrollTo({ top: 0 })
-  }, [pathname])
+  useEffect(() => { window.scrollTo({ top: 0 }) }, [pathname])
   return null
+}
+
+// Inner pages (not homepage) need top padding because the navbar is fixed
+function InnerPage({ children }: { children: React.ReactNode }) {
+  return (
+    <div style={{ paddingTop: '90px' }}>
+      {children}
+    </div>
+  )
 }
 
 function AppShell() {
   return (
     <>
-      <a href="#main-content" className="skip-nav">
-        Skip to main content
-      </a>
+      <a href="#main-content" className="skip-nav">Skip to main content</a>
       <ScrollReset />
       <FloatingUI />
+
+      {/* Fixed floating navbar — sits above everything */}
       <Navbar />
+
       <div id="main-content">
         <Routes>
+          {/* Homepage: hero starts at top-0, navbar floats over it */}
           <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/team" element={<TeamPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/services/:id" element={<ServiceDetailPage />} />
-          <Route path="/new-patients" element={<NewPatientsPage />} />
-          <Route path="/pricing" element={<PricingPage />} />
-          <Route path="/emergency" element={<EmergencyPage />} />
-          <Route path="/reviews" element={<ReviewsPage />} />
-          <Route path="/faqs" element={<FAQsPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+
+          {/* All other pages: padded so content isn't hidden behind floating nav */}
+          <Route path="/about"           element={<InnerPage><AboutPage /></InnerPage>} />
+          <Route path="/team"            element={<InnerPage><TeamPage /></InnerPage>} />
+          <Route path="/services"        element={<InnerPage><ServicesPage /></InnerPage>} />
+          <Route path="/services/:id"    element={<InnerPage><ServiceDetailPage /></InnerPage>} />
+          <Route path="/new-patients"    element={<InnerPage><NewPatientsPage /></InnerPage>} />
+          <Route path="/pricing"         element={<InnerPage><PricingPage /></InnerPage>} />
+          <Route path="/emergency"       element={<InnerPage><EmergencyPage /></InnerPage>} />
+          <Route path="/reviews"         element={<InnerPage><ReviewsPage /></InnerPage>} />
+          <Route path="/faqs"            element={<InnerPage><FAQsPage /></InnerPage>} />
+          <Route path="/contact"         element={<InnerPage><ContactPage /></InnerPage>} />
+          <Route path="/privacy-policy"  element={<InnerPage><PrivacyPolicyPage /></InnerPage>} />
         </Routes>
       </div>
+
       <Footer />
       <Assistant />
     </>
